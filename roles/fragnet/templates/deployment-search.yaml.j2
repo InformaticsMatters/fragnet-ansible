@@ -70,10 +70,7 @@ spec:
             cpu: {{ fs_search_cpu_request }}
             memory: {{ fs_search_mem_request }}
         volumeMounts:
-        - mountPath: /usr/local/tomcat/webapps/fragnet-search/META-INF/context.xml
-          name: fs-config-map-common
-          subPath: context.xml
-          readOnly: true
+        # The presence of keycloak.json enables authentication
         - mountPath: /usr/local/tomcat/webapps/fragnet-search/WEB-INF/keycloak.json
           name: fs-config-map-keycloak
           subPath: keycloak.json
@@ -81,6 +78,13 @@ spec:
         - mountPath: /usr/local/tomcat/conf/logging.properties
           name: fs-config-map-common
           subPath: logging.properties
+{% if fs_search_legacy_keycloak_adapter|bool %}
+        # Older (pre-{{ fs_search_keycloak_filter_version }}) images
+        # need the Keycloak Tomcat adapter configuration
+        - mountPath: /usr/local/tomcat/webapps/fragnet-search/META-INF/context.xml
+          name: fs-config-map-common
+          subPath: context.xml
+          readOnly: true
         - mountPath: /usr/local/tomcat/webapps/fragnet-search/WEB-INF/web.xml
           name: fs-config-map-common
           subPath: web.xml
@@ -88,6 +92,7 @@ spec:
         - mountPath: /usr/local/tomcat/conf/server.xml
           name: fs-config-map-common
           subPath: server.xml
+{% endif %}
       volumes:
       - name: fs-config-map-common
         configMap:

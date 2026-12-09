@@ -68,3 +68,16 @@
   k8s:
     definition: "{{ lookup('template', 'ingress.yaml.j2') }}"
     wait: yes
+
+# Check that Search rejects unauthenticated requests.
+# This guards against deploying a search image with the wrong
+# authentication configuration (see fs_search_legacy_keycloak_adapter),
+# which would leave the API open.
+
+- include_tasks: check-search-auth.yaml
+  vars:
+    fs_search_check_url: >-
+      https://{{ fs_location['search'].hostname }}{{ fs_location['search'].path }}/fragnet-search/rest
+  when:
+  - fs_flavour == 'search'
+  - fs_search_check_auth|bool

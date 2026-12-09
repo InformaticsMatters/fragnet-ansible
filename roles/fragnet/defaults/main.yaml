@@ -38,6 +38,26 @@ fs_realm: squonk
 fs_alter_realm: no
 fs_keycloak_client_id: fragnet-search-api
 
+# Fragnet Search authentication.
+# From version 0.7.0 the search image validates Keycloak tokens itself
+# (it no longer contains the unsupported Keycloak Tomcat adapter) and only
+# needs the keycloak.json file. Older images need the adapter's context.xml
+# and web.xml (and our server.xml) to be mounted into the container,
+# without them they run WITHOUT authentication. Mounting them into a 0.7.0
+# (or later) image prevents the application from starting.
+#
+# fs_search_legacy_keycloak_adapter decides which of these is done.
+# By default it is derived from fs_image_tag: 'yes' for version tags
+# older than fs_search_keycloak_filter_version and 'no' for anything else
+# (e.g. 'latest' or 'stable'). Set it explicitly if that's not right.
+fs_search_keycloak_filter_version: '0.7.0'
+fs_search_legacy_keycloak_adapter: >-
+  {{ fs_image_tag|string is match('^[0-9]+([.][0-9]+)+$')
+     and fs_image_tag|string is version(fs_search_keycloak_filter_version, '<') }}
+# After deploying search, check (using the public URL) that requests
+# without a token are rejected (401) and fail if they're not.
+fs_search_check_auth: yes
+
 # Locations (hostnames and paths) for the various services
 # We need values for the depict, search, data manager UI and
 # data manager API 'flavours'
