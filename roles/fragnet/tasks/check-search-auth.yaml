@@ -1,0 +1,38 @@
+---
+
+# Checks that the deployed search application rejects
+# requests that have no token.
+#
+# Expects 'fs_search_check_url' to be the base URL of the search REST API
+# (i.e. the URL of the '/fragnet-search/rest' path).
+#
+# The ping endpoint is always open, so it's used to wait
+# for the application to become available.
+
+- name: Wait for search (legacy adapter={{ fs_search_legacy_keycloak_adapter|bool }})
+  uri:
+    url: "{{ fs_search_check_url }}/ping"
+    validate_certs: "{{ fs_cert_issuer|lower == 'production' }}"
+    status_code: 200
+  register: fs_ping_result
+  until: fs_ping_result.status == 200
+  retries: "{{ fs_search_check_retries|default(30) }}"
+  delay: 10
+
+- name: Check search rejects requests without a token
+  uri:
+    url: "{{ fs_search_check_url }}/v2/search/suppliers"
+    validate_certs: "{{ fs_cert_issuer|lower == 'production' }}"
+    status_code: [200, 401, 403]
+  register: fs_auth_result
+
+- name: Assert search requires authentication
+  assert:
+    that: fs_auth_result.status == 401
+    fail_msg: >-
+      Search at {{ fs_search_check_url }} responded {{ fs_auth_result.status }}
+      (not 401) to a request without a token - IT IS NOT PROTECTED.
+      Check that fs_search_legacy_keycloak_adapter
+      ({{ fs_search_legacy_keycloak_adapter|bool }}) is correct
+      for image tag '{{ fs_image_tag }}'.
+    success_msg: Search requires authentication
