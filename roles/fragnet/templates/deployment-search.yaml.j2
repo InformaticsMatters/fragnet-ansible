@@ -43,7 +43,7 @@ spec:
         - name: NEO4J_SCHEME
           value: '{{ graph_scheme }}'
         - name: NEO4J_SERVER
-          value: '{{ graph_service }}.{{ graph_namespace }}.svc'
+          value: '{{ graph_server }}'
         - name: NEO4J_USER
           value: {{ graph_user_fact|default('neo4j', true) }}
         - name: NEO4J_PASSWORD

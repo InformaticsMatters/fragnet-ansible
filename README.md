@@ -73,10 +73,13 @@ It only needs the `keycloak.json` file, which the role mounts from the
     Set `fs_search_check_auth: no` to skip the check.
 
 ### Fragnet Search graph connection
-The search application connects to the graph using the `graph_scheme`,
-`graph_service` and `graph_namespace` variables. The graph uses an SSL
-connection, so `graph_scheme` is `bolt+s` by default. Set it to `bolt`
-for a graph without SSL.
+The search application connects to the graph server set by `graph_server`
+(by default `graph-x.xchem-dev.diamond.ac.uk`) using the `graph_scheme`.
+The graph uses an SSL connection, so `graph_scheme` is `bolt+s` by default.
+Set it to `bolt` for a graph without SSL.
+
+The role reads the graph credentials from the `graph-secrets` Secret
+in the `graph_namespace` namespace (by default `graph`).
 
 The UI deployment is unaffected and still uses the `common` ConfigMap.
 

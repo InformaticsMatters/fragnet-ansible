@@ -78,16 +78,13 @@ keycloak_public_key: "{{ lookup('env', 'KEYCLOAK_PUBLIC_KEY') }}"
 keycloak_secret: "{{ lookup('env', 'KEYCLOAK_SECRET') }}"
 keycloak_realm: "{{ lookup('env', 'KEYCLOAK_REALM') }}"
 
-# The namespace and service name of the graph instance
-# We use this to construct the bolt service name
-# and use the namespace to collect the graph credentials
-# (which are stored in a secret in the namespace).
-#
-# For most deployments this does not have to be set
-# as it is expected that the graph database in in the
-# 'graph' namespace with bolt service on 'graph.graph.svc'.
+# The namespace of the graph credentials.
+# The role reads the credentials from the 'graph-secrets' Secret
+# in this namespace.
 graph_namespace: graph
-graph_service: graph
+# The hostname of the graph server.
+# The search application connects to this server.
+graph_server: graph-x.xchem-dev.diamond.ac.uk
 # The scheme the search application uses to connect to the graph.
 # The graph uses an SSL connection, so the default is 'bolt+s'.
 # Use 'bolt' for a graph without SSL.
