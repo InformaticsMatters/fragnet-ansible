@@ -71,8 +71,7 @@
 
 # Check that Search rejects unauthenticated requests.
 # This guards against deploying a search image with the wrong
-# authentication configuration (see fs_search_legacy_keycloak_adapter),
-# which would leave the API open.
+# authentication configuration, which would leave the API open.
 
 - include_tasks: check-search-auth.yaml
   vars:

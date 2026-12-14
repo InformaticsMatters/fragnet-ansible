@@ -9,7 +9,7 @@
 # The ping endpoint is always open, so it's used to wait
 # for the application to become available.
 
-- name: Wait for search (legacy adapter={{ fs_search_legacy_keycloak_adapter|bool }})
+- name: Wait for search
   uri:
     url: "{{ fs_search_check_url }}/ping"
     validate_certs: "{{ fs_cert_issuer|lower == 'production' }}"
@@ -32,7 +32,6 @@
     fail_msg: >-
       Search at {{ fs_search_check_url }} responded {{ fs_auth_result.status }}
       (not 401) to a request without a token - IT IS NOT PROTECTED.
-      Check that fs_search_legacy_keycloak_adapter
-      ({{ fs_search_legacy_keycloak_adapter|bool }}) is correct
-      for image tag '{{ fs_image_tag }}'.
+      Check that the image tag '{{ fs_image_tag }}' is for an image
+      that validates Keycloak tokens (0.7.0 or later).
     success_msg: Search requires authentication

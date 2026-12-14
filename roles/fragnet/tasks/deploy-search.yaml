@@ -6,6 +6,11 @@
 # When deploying 'search' a Graph must exist
 # in the namespace {{ graph_namespace }}.
 
+- name: Assert graph_server is set
+  assert:
+    that: graph_server|string|length > 0
+    fail_msg: You must set graph_server (for example 'graph-x.xchem-dev.diamond.ac.uk')
+
 - name: Get graph secrets (from namespace '{{ graph_namespace }}')
   k8s_info:
     kind: Secret
