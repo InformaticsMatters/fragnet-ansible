@@ -40,6 +40,8 @@ spec:
         - containerPort: 8080
           name: http
         env:
+        - name: NEO4J_SCHEME
+          value: '{{ graph_scheme }}'
         - name: NEO4J_SERVER
           value: '{{ graph_service }}.{{ graph_namespace }}.svc'
         - name: NEO4J_USER
@@ -78,21 +80,6 @@ spec:
         - mountPath: /usr/local/tomcat/conf/logging.properties
           name: fs-config-map-common
           subPath: logging.properties
-{% if fs_search_legacy_keycloak_adapter|bool %}
-        # Older (pre-{{ fs_search_keycloak_filter_version }}) images
-        # need the Keycloak Tomcat adapter configuration
-        - mountPath: /usr/local/tomcat/webapps/fragnet-search/META-INF/context.xml
-          name: fs-config-map-common
-          subPath: context.xml
-          readOnly: true
-        - mountPath: /usr/local/tomcat/webapps/fragnet-search/WEB-INF/web.xml
-          name: fs-config-map-common
-          subPath: web.xml
-          readOnly: true
-        - mountPath: /usr/local/tomcat/conf/server.xml
-          name: fs-config-map-common
-          subPath: server.xml
-{% endif %}
       volumes:
       - name: fs-config-map-common
         configMap:

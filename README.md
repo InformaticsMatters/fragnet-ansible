@@ -65,20 +65,18 @@ The main role deploys: -
 From version **0.7.0** the `fragnet-search` image validates Keycloak tokens
 itself and no longer contains the (unsupported) Keycloak Tomcat adapter.
 It only needs the `keycloak.json` file, which the role mounts from the
-`keycloak` ConfigMap. Older images also need the adapter's `context.xml`
-and `web.xml` (and our `server.xml`) from the `common` ConfigMap.
+`keycloak` ConfigMap. The role does not support older images.
 
-The role picks the right set of files using `fs_search_legacy_keycloak_adapter`.
-By default this is derived from `fs_image_tag`: version tags older than
-`fs_search_keycloak_filter_version` (`0.7.0`) get the legacy files,
-anything else (including `latest` and `stable`) does not.
-You can set the variable explicitly if you need to.
-
->   Getting this wrong is not harmless: an older image without the legacy files
-    runs **without authentication**, and a newer image with them will not start.
+>   An older image runs **without authentication** with this role.
     So, after deploying search, the role checks (using the public URL)
     that a request without a token gets a `401` response, and fails if it doesn't.
     Set `fs_search_check_auth: no` to skip the check.
+
+### Fragnet Search graph connection
+The search application connects to the graph using the `graph_scheme`,
+`graph_service` and `graph_namespace` variables. The graph uses an SSL
+connection, so `graph_scheme` is `bolt+s` by default. Set it to `bolt`
+for a graph without SSL.
 
 The UI deployment is unaffected and still uses the `common` ConfigMap.
 
