@@ -84,7 +84,9 @@ keycloak_realm: "{{ lookup('env', 'KEYCLOAK_REALM') }}"
 graph_namespace: graph
 # The hostname of the graph server.
 # The search application connects to this server.
-graph_server: graph-x.xchem-dev.diamond.ac.uk
+# You must set it when you deploy search,
+# for example 'graph-x.xchem-dev.diamond.ac.uk'.
+graph_server: ''
 # The scheme the search application uses to connect to the graph.
 # The graph uses an SSL connection, so the default is 'bolt+s'.
 # Use 'bolt' for a graph without SSL.

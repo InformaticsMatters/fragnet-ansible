@@ -74,7 +74,8 @@ It only needs the `keycloak.json` file, which the role mounts from the
 
 ### Fragnet Search graph connection
 The search application connects to the graph server set by `graph_server`
-(by default `graph-x.xchem-dev.diamond.ac.uk`) using the `graph_scheme`.
+using the `graph_scheme`. You must set `graph_server` when you deploy search
+(for example `graph-x.xchem-dev.diamond.ac.uk`). The role fails if it is not set.
 The graph uses an SSL connection, so `graph_scheme` is `bolt+s` by default.
 Set it to `bolt` for a graph without SSL.
 
